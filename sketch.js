@@ -1,23 +1,26 @@
 const r = require("raylib");
-const windowWidth = 600;
-const windowHeight = 600;
+const { screen, color } = require("./config");
+const setup = () => {
+    r.SetTraceLogLevel(r.LOG_NONE);
+    r.InitWindow(screen.width, screen.height, screen.title);
+    r.SetTargetFPS(screen.fps);
+};
 
-function setup() {
-    r.InitWindow(windowWidth, windowHeight, "Snake Game");
-    r.SetTargetFPS(6);
-}
-
-function running() {
+const running = () => {
     return !r.WindowShouldClose();
-}
+};
 
-function draw() {}
+const draw = () => {
+    r.BeginDrawing();
+    r.ClearBackground(color.bg);
+    r.EndDrawing();
+};
 
-function update() {}
+const update = () => {};
 
-function teardown() {
+const teardown = () => {
     r.CloseWindow();
-}
+};
 
 module.exports = {
     setup,
