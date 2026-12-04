@@ -8,10 +8,100 @@ const screen = {
 };
 
 const color = {
-    bg: r.WHITE,
+    bg: { r: 17, g: 19, b: 24, a: 255 },
+    amber: { r: 245, g: 158, b: 11, a: 180 },
 };
+
+const songs = [
+    {
+        name: "Kakka malayile",
+        artist: "M jayachandran",
+        source: "songs/track1.mp3",
+    },
+    {
+        name: "Rockankuthu",
+        artist: "Anirudh Ravichandran",
+        source: "songs/track2.mp3",
+    },
+];
+
+const musicStates = {
+    currentMusic: null,
+    currentIndex: 0,
+    isPaused: false,
+    volume: 1,
+};
+
+const inputs = {
+    volume_up: r.KEY_EQUAL,
+    volume_down: r.KEY_MINUS,
+    next_track: r.KEY_RIGHT,
+    previous_track: r.KEY_LEFT,
+    pausePlay: r.KEY_SPACE,
+};
+
+const volumeBar = {
+    x: 70,
+    y: 250,
+    width: 20,
+    height: 300,
+    color: r.WHITE,
+};
+
+const progressBar = {
+    x: 190,
+    y: 600,
+    width: 700,
+    height: 20,
+    color: r.WHITE,
+};
+
+const circle = {
+    x: screen.width / 2,
+    y: 650,
+    radius: 20,
+    color: r.WHITE,
+};
+
+const icon = {
+    x: 535,
+    y: 635,
+    size: 30,
+    color: color.amber,
+};
+
+const leftTrack = {
+    symbol: "<<",
+    x: 465,
+    y: 627,
+    size: 50,
+    color: color.amber,
+};
+const rightTrack = {
+    symbol: ">>",
+    x: 578,
+    y: 627,
+    size: 50,
+    color: color.amber,
+};
+
+//Deep Obsidian-Navy	rgb(17, 19, 24)	#111318
+//Elevated Surface	Smoked Slate	rgb(28, 32, 41)	#1C2029
+//Primary Text	Soft Pearl	rgb(244, 244, 245)	#F4F4F5
+//Secondary Text	Cool Ash	rgb(156, 163, 175)	#9CA3AF
+//Primary Accent	Warm Amber	rgb(245, 158, 11)	#F59E0B
+//Subtle Border	Hairline Charcoal	rgb(39, 43, 54)	#272B36
 
 module.exports = {
     screen,
     color,
+    songs,
+    musicStates,
+    inputs,
+    volumeBar,
+    progressBar,
+    circle,
+    rightTrack,
+    leftTrack,
+    icon,
 };
