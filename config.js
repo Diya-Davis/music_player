@@ -25,6 +25,26 @@ const songs = [
         source: "songs/track1.mp3",
     },
     {
+        name: "Ishq Hai",
+        artist: "Anurag Saikai",
+        source: "songs/track10.mp3",
+    },
+    {
+        name: "Illuminati",
+        artist: "Sushin shyam",
+        source: "songs/track11.mp3",
+    },
+    {
+        name: "Ghar more pardesia",
+        artist: "pritam",
+        source: "songs/track12.mp3",
+    },
+    {
+        name: "Rathinamo",
+        artist: "Saurav",
+        source: "songs/track13.mp3",
+    },
+    {
         name: "Rockankuthu",
         artist: "Anirudh Ravichandran",
         source: "songs/track2.mp3",

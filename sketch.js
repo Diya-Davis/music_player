@@ -30,6 +30,9 @@ const draw = () => {
 const update = () => {
     handleInputs();
     updateMusic();
+    if (r.IsKeyPressed(r.KEY_A)) {
+        r.TakeScreenshot("screen2.png");
+    }
 };
 
 const teardown = () => {
