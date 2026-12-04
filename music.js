@@ -97,7 +97,6 @@ const handleInputs = () => {
     if (r.IsKeyPressed(inputs.previous_selection)) {
         moveSelectionUp();
     }
-    console.log(musicStates.selectedIndex);
     if (r.IsKeyPressed(inputs.selectMusic)) {
         loadTrack(musicStates.selectedIndex);
     }

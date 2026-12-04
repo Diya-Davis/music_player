@@ -53,7 +53,8 @@ const drawPlaylist = () => {
             r.DrawText(song.artist, 750, 195 + index * 70, 15, r.GRAY);
         });
 };
-const drawMusicImage = () => {
+
+const drawMusicImage = (musicImage) => {
     const image = {
         x: 190,
         y: 250,
@@ -62,6 +63,7 @@ const drawMusicImage = () => {
         color: config.color.offWhite,
     };
     r.DrawRectangleRec(image, image.color);
+    r.DrawTextureEx(musicImage, image, 0, 1, r.WHITE);
 };
 
 const drawVolumeBar = () => {
@@ -117,14 +119,34 @@ const drawTrackNavigators = () => {
     );
 };
 
-const drawUI = () => {
+const drawInstructions = () => {
+    r.DrawText("[space] - Pause / Play", 50, 700, 20, config.color.amber);
+    r.DrawText("[+  -] - Volume", 50, 740, 20, config.color.amber);
+    r.DrawText(
+        "[ Up  or Down arrow ] - Playlist Navigation",
+        350,
+        700,
+        20,
+        config.color.amber,
+    );
+    r.DrawText(
+        "[ Right and Left arrow ] - Next and previous Tracks ",
+        350,
+        740,
+        20,
+        config.color.amber,
+    );
+};
+
+const drawUI = (image) => {
     drawTitle();
     drawPlaylist();
-    drawMusicImage();
+    drawMusicImage(image);
     drawPause();
     drawProgressBar();
     drawTrackNavigators();
     drawVolumeBar();
+    drawInstructions();
 };
 
 module.exports = {

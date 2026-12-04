@@ -124,6 +124,7 @@ const leftTrack = {
     size: 50,
     color: color.amber,
 };
+
 const rightTrack = {
     symbol: ">>",
     x: 578,

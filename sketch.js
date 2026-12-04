@@ -19,10 +19,11 @@ const running = () => {
 };
 
 const draw = () => {
+    const musicImage = r.LoadTexture("songs/music.png");
     const { color } = config;
     r.BeginDrawing();
     r.ClearBackground(color.bg);
-    drawUI();
+    drawUI(musicImage);
     r.EndDrawing();
 };
 
