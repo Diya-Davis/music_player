@@ -1,6 +1,51 @@
 const r = require("raylib");
 const config = require("./config");
 
+const drawTitle = () => {
+    r.DrawText("MUSIC PLAYER", 100, 100, 50, config.color.amber);
+    r.DrawText(
+        "Your personal music space",
+        100,
+        150,
+        20,
+        config.color.offWhite,
+    );
+};
+
+const drawPlaylist = () => {
+    const { songs, musicStates, color } = config;
+    const maxTracks = 5;
+    const playlist = {
+        x: 680,
+        y: 70,
+        width: 350,
+        height: 500,
+        color: config.color.offWhite,
+    };
+    r.DrawRectangleRec(playlist, playlist.color);
+    r.DrawText("Playlist", playlist.x, playlist.y - 40, 30, color.amber);
+
+    songs.slice(0, maxTracks).forEach((song, index) => {
+        const isCurrent = index === musicStates.currentIndex;
+
+        const textColor = isCurrent ? color.amber : r.WHITE;
+
+        r.DrawText(song.name, 750, 200 + index * 70, 20, textColor);
+
+        r.DrawText(song.artist, 750, 225 + index * 70, 15, r.GRAY);
+    });
+};
+const drawMusicImage = () => {
+    const image = {
+        x: 190,
+        y: 250,
+        width: 300,
+        height: 300,
+        color: config.color.offWhite,
+    };
+    r.DrawRectangleRec(image, image.color);
+};
+
 const drawVolumeBar = () => {
     const { volumeBar, color, musicStates } = config;
     r.DrawRectangleRec(volumeBar, volumeBar.color);
@@ -13,6 +58,7 @@ const drawVolumeBar = () => {
     );
     r.DrawText("Volume", 50, 570, 20, color.amber);
 };
+
 const drawProgressBar = () => {
     const { progressBar, color, musicStates } = config;
     const played = r.GetMusicTimePlayed(musicStates.currentMusic);
@@ -29,8 +75,8 @@ const drawProgressBar = () => {
 };
 
 const drawPause = () => {
-    const { circle, icon } = config;
-    const symbol = "|>";
+    const { circle, icon, musicStates } = config;
+    const symbol = musicStates.isPaused ? "|>" : "||";
     r.DrawCircle(circle.x, circle.y, circle.radius, circle.color);
     r.DrawText(symbol, icon.x, icon.y, icon.size, icon.color);
 };
@@ -54,6 +100,9 @@ const drawTrackNavigators = () => {
 };
 
 const drawUI = () => {
+    drawTitle();
+    drawPlaylist();
+    drawMusicImage();
     drawPause();
     drawProgressBar();
     drawTrackNavigators();

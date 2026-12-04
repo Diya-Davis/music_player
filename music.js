@@ -13,7 +13,7 @@ const loadTrack = (index) => {
     musicStates.isPaused = false;
 };
 
-function pauseResume() {
+const pauseResume = () => {
     if (musicStates.isPaused) {
         r.ResumeMusicStream(musicStates.currentMusic);
         musicStates.isPaused = false;
@@ -21,35 +21,34 @@ function pauseResume() {
     }
     r.PauseMusicStream(musicStates.currentMusic);
     musicStates.isPaused = true;
-}
+};
 
-function nextTrack() {
+const nextTrack = () => {
     const nextIndex = (musicStates.currentIndex + 1) % songs.length;
     loadTrack(nextIndex);
-}
+};
 
-function previousTrack() {
+const previousTrack = () => {
     const previousIndex =
         (musicStates.currentIndex - 1 + songs.length) % songs.length;
     loadTrack(previousIndex);
-}
+};
 
-function changeVolume(amount) {
+const changeVolume = (amount) => {
     musicStates.volume += amount;
     if (musicStates.volume > 1) musicStates.volume = 1;
     if (musicStates.volume < 0) musicStates.volume = 0;
     r.SetMusicVolume(musicStates.currentMusic, musicStates.volume);
-}
+};
 
-function updateMusic() {
+const updateMusic = () => {
     r.UpdateMusicStream(musicStates.currentMusic);
     const played = r.GetMusicTimePlayed(musicStates.currentMusic);
     const total = r.GetMusicTimeLength(musicStates.currentMusic);
-    //!musicStates.isPaused &&
     if (total > 0 && played >= total) {
         nextTrack();
     }
-}
+};
 
 const handleInputs = () => {
     if (r.IsKeyPressed(inputs.volume_up)) {

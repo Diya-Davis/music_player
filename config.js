@@ -10,6 +10,7 @@ const screen = {
 const color = {
     bg: { r: 17, g: 19, b: 24, a: 255 },
     amber: { r: 245, g: 158, b: 11, a: 180 },
+    offWhite: { r: 244, g: 244, b: 245, a: 255 },
 };
 
 const songs = [
@@ -30,6 +31,7 @@ const musicStates = {
     currentIndex: 0,
     isPaused: false,
     volume: 1,
+    selectedIndex: 0,
 };
 
 const inputs = {
