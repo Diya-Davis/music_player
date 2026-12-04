@@ -12,28 +12,46 @@ const drawTitle = () => {
     );
 };
 
+const drawSelection = (index) => {
+    const { musicStates, color } = config;
+    if (index === musicStates.selectedIndex) {
+        r.DrawRectangleLines(
+            730,
+            160 + (index - musicStates.playlistStartIndex) * 70,
+            280,
+            60,
+            color.amber,
+        );
+    }
+};
+
 const drawPlaylist = () => {
     const { songs, musicStates, color } = config;
-    const maxTracks = 5;
+    const maxTracks = 6;
     const playlist = {
         x: 680,
-        y: 70,
+        y: 120,
         width: 350,
-        height: 500,
+        height: 460,
         color: config.color.offWhite,
     };
+
     r.DrawRectangleRec(playlist, playlist.color);
     r.DrawText("Playlist", playlist.x, playlist.y - 40, 30, color.amber);
 
-    songs.slice(0, maxTracks).forEach((song, index) => {
-        const isCurrent = index === musicStates.currentIndex;
+    songs
+        .slice(
+            musicStates.playlistStartIndex,
+            musicStates.playlistStartIndex + maxTracks,
+        )
+        .forEach((song, index) => {
+            const actualIndex = musicStates.playlistStartIndex + index;
 
-        const textColor = isCurrent ? color.amber : r.BLACK;
+            drawSelection(actualIndex);
 
-        r.DrawText(song.name, 750, 200 + index * 70, 20, textColor);
-
-        r.DrawText(song.artist, 750, 225 + index * 70, 15, r.GRAY);
-    });
+            r.DrawText(song.name, 750, 170 + index * 70, 20, r.BLACK);
+            r.DrawText(song.artist, 750, 195 + index * 70, 15, r.GRAY);
+        });
 };
 const drawMusicImage = () => {
     const image = {

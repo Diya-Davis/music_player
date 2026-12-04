@@ -51,14 +51,22 @@ const updateMusic = () => {
 };
 
 function moveSelectionUp() {
-    if (musicStates.selectedIndex > 0) {
+    if (inputs.previous_selection && musicStates.selectedIndex > 0) {
         musicStates.selectedIndex--;
+
+        if (musicStates.selectedIndex < musicStates.playlistStartIndex) {
+            musicStates.playlistStartIndex--;
+        }
     }
 }
 
 function moveSelectionDown() {
-    if (musicStates.selectedIndex < songs.length) {
+    if (inputs.next_selection && musicStates.selectedIndex < songs.length - 1) {
         musicStates.selectedIndex++;
+
+        if (musicStates.selectedIndex >= musicStates.playlistStartIndex + 5) {
+            musicStates.playlistStartIndex++;
+        }
     }
 }
 

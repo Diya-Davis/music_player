@@ -73,6 +73,7 @@ const musicStates = {
     isPaused: false,
     volume: 1,
     selectedIndex: 0,
+    playlistStartIndex: 0,
 };
 
 const inputs = {
@@ -130,13 +131,6 @@ const rightTrack = {
     size: 50,
     color: color.amber,
 };
-
-//Deep Obsidian-Navy	rgb(17, 19, 24)	#111318
-//Elevated Surface	Smoked Slate	rgb(28, 32, 41)	#1C2029
-//Primary Text	Soft Pearl	rgb(244, 244, 245)	#F4F4F5
-//Secondary Text	Cool Ash	rgb(156, 163, 175)	#9CA3AF
-//Primary Accent	Warm Amber	rgb(245, 158, 11)	#F59E0B
-//Subtle Border	Hairline Charcoal	rgb(39, 43, 54)	#272B36
 
 module.exports = {
     screen,
