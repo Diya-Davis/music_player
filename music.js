@@ -35,12 +35,9 @@ function previousTrack() {
 }
 
 function changeVolume(amount) {
-    console.log("hello");
     musicStates.volume += amount;
-
-    if (musicStates.volume > 1) volume = 1;
-    if (musicStates.volume < 0) volume = 0;
-    console.log(musicStates.volume);
+    if (musicStates.volume > 1) musicStates.volume = 1;
+    if (musicStates.volume < 0) musicStates.volume = 0;
     r.SetMusicVolume(musicStates.currentMusic, musicStates.volume);
 }
 
@@ -65,6 +62,14 @@ const handleInputs = () => {
     }
     if (r.IsKeyPressed(inputs.pausePlay)) {
         pauseResume();
+        return;
+    }
+    if (r.IsKeyPressed(inputs.next_track)) {
+        nextTrack();
+        return;
+    }
+    if (r.IsKeyPressed(inputs.previous_track)) {
+        previousTrack();
         return;
     }
 };
