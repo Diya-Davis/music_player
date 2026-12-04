@@ -15,6 +15,11 @@ const color = {
 
 const songs = [
     {
+        name: "Yeshanagula",
+        artist: "Anirudh Ravichandran",
+        source: "songs/track0.mp3",
+    },
+    {
         name: "Kakka malayile",
         artist: "M jayachandran",
         source: "songs/track1.mp3",
@@ -23,6 +28,42 @@ const songs = [
         name: "Rockankuthu",
         artist: "Anirudh Ravichandran",
         source: "songs/track2.mp3",
+    },
+    {
+        name: "Konte chooputho",
+        artist: "Bellu raj , deepa",
+        source: "songs/track3.mp3",
+    },
+
+    {
+        name: "Nuvvunte chaley",
+        artist: "Anirudh Ravichandran",
+        source: "songs/track4.mp3",
+    },
+    {
+        name: "Hey akhil",
+        artist: "Anup rubens",
+        source: "songs/track5.mp3",
+    },
+    {
+        name: "Gaali vaaluga",
+        artist: "Anirudh Ravichandran",
+        source: "songs/track6.mp3",
+    },
+    {
+        name: "Daavudi",
+        artist: "Anirudh Ravichandran",
+        source: "songs/track7.mp3",
+    },
+    {
+        name: "Yentha sakkaga vunnave",
+        artist: "Devi sree prasadh",
+        source: "songs/track8.mp3",
+    },
+    {
+        name: "Aaya sher",
+        artist: "Anirudh Ravichandran",
+        source: "songs/track9.mp3",
     },
 ];
 
@@ -40,6 +81,9 @@ const inputs = {
     next_track: r.KEY_RIGHT,
     previous_track: r.KEY_LEFT,
     pausePlay: r.KEY_SPACE,
+    selectMusic: r.KEY_ENTER,
+    previous_selection: r.KEY_UP,
+    next_selection: r.KEY_DOWN,
 };
 
 const volumeBar = {

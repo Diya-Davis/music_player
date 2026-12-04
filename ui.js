@@ -28,7 +28,7 @@ const drawPlaylist = () => {
     songs.slice(0, maxTracks).forEach((song, index) => {
         const isCurrent = index === musicStates.currentIndex;
 
-        const textColor = isCurrent ? color.amber : r.WHITE;
+        const textColor = isCurrent ? color.amber : r.BLACK;
 
         r.DrawText(song.name, 750, 200 + index * 70, 20, textColor);
 

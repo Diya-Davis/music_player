@@ -50,6 +50,18 @@ const updateMusic = () => {
     }
 };
 
+function moveSelectionUp() {
+    if (musicStates.selectedIndex > 0) {
+        musicStates.selectedIndex--;
+    }
+}
+
+function moveSelectionDown() {
+    if (musicStates.selectedIndex < songs.length) {
+        musicStates.selectedIndex++;
+    }
+}
+
 const handleInputs = () => {
     if (r.IsKeyPressed(inputs.volume_up)) {
         changeVolume(0.1);
@@ -70,6 +82,16 @@ const handleInputs = () => {
     if (r.IsKeyPressed(inputs.previous_track)) {
         previousTrack();
         return;
+    }
+    if (r.IsKeyPressed(inputs.next_selection)) {
+        moveSelectionDown();
+    }
+    if (r.IsKeyPressed(inputs.previous_selection)) {
+        moveSelectionUp();
+    }
+    console.log(musicStates.selectedIndex);
+    if (r.IsKeyPressed(inputs.selectMusic)) {
+        loadTrack(musicStates.selectedIndex);
     }
 };
 
